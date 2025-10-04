@@ -1,0 +1,50 @@
+/* Colores y tipografía */
+.titulo {
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.texto {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* Sección descripción */
+.descripcion {
+    background: linear-gradient(90deg, #f0710e, #d95d0c);
+}
+
+/* Lista ubicación */
+.ubicacion {
+    background-color: #f2f3ec;
+}
+.lista {
+    font-size: 1.2rem;
+    line-height: 2;
+    padding-left: 20px;
+}
+.lista li {
+    margin-bottom: 10px;
+}
+
+/* Carrusel captions */
+.carousel-caption h2, 
+.carousel-caption h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .titulo {
+        font-size: 1.6rem;
+    }
+    .texto {
+        font-size: 1rem;
+    }
+    .lista {
+        font-size: 1rem;
+    }
+}

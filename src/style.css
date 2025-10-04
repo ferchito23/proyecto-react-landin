@@ -1,0 +1,139 @@
+.menu {
+  background: #222; /* Fondo oscuro elegante */
+}
+
+.menu-link {
+  color: white !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+
+.menu-link:hover {
+  color: #f0710e !important;
+}
+
+.dropdown-link {
+  color: #333 !important;
+  font-weight: 500;
+}
+
+.dropdown-link:hover {
+  color: #f0710e !important;
+}
+
+
+.caja {
+  background-color: rgba(252, 121, 6, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+    color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.centrar {
+  text-align: center;
+}
+.titulo {
+  font-family: 'Impact';
+  color: rgb(255, 255, 255);
+}
+.hotspot-container {
+    position: relative;
+    display: inline-block;
+}
+
+.hotspot-image {
+    /* imagen del mapa */
+    width: 600px;
+    height: auto;
+    display: block;
+}
+
+.hotspot {
+    position: absolute;
+    top: 67%;
+    /* posición vertical */
+    left: 38%;
+    /* posición horizontal */
+    width: 24px;
+    height: 24px;
+    border: 2px solid #9a90bd;
+    border-radius: 50%;
+    background-color: #fff;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.hotspot::before {
+    /* efecto de pulsación */
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(187, 158, 158, 0.3);
+    animation: pulse 1.5s infinite;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.tooltip {
+    position: absolute;
+    top: -45px;
+    left: -30px;
+    padding: 8px 12px;
+    background-color: #333;
+    color: white;
+    border-radius: 5px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.hotspot:hover .tooltip {
+    opacity: 1;
+    transform: scale(1);
+}
+.fondo-formulario {
+    background-color: #47637e;
+    padding: 5px;
+    border-radius: 10px;
+}
+.fondo-imagen {
+    background-image: url('./assets/imag1.jpeg');
+    background-size: cover;
+}
+.fondo-convocatoria {
+    background-image: url('./assets/imag21.jpeg');
+    background-size: cover;
+}
+.fondo-color-convocatoria {
+    background-color: rgba(227, 219, 147, 0.8); 
+}
+.fondo-color {
+    background-color: rgba(227, 219, 147, 0.8);
+}
+.custom-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #23185d;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}

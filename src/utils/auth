@@ -1,0 +1,13 @@
+// Exportación nombrada (recomendado)
+export const verifyToken = (token) => {
+  // Tu implementación aquí
+  return Boolean(token);
+};
+
+// Otras funciones exportadas
+export const setAuthToken = (token) => {
+  localStorage.setItem('adminToken', token);
+};
+
+// Luego puedes importar así:
+// import { verifyToken } from '../utils/auth';
