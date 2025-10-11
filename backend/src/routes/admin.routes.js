@@ -18,15 +18,15 @@ router.post('/logout', salir);
 
 router.post('/api/crear-usuario',  crearUsuario)
 router.get('/ver-usuarios', verUsuario)
-router.put('/modificar-usuario/:id_usuario', verificarToken, modificarUsuario)
-router.post('/crear-convocatoria', verificarToken, upload.any(), crearConvocatoria);
-router.delete('/borrarConvocatoria/:id', verificarToken, borrarConvocatoria);
-router.post('/insertar-imagen', verificarToken, insertarImagen);
-router.get('/ver-mensajes', verificarToken, verMensajes);
-router.delete('/eliminar-mensaje/:id', verificarToken, borrarMensaje);
+router.put('/modificar-usuario/:id_usuario', modificarUsuario)
+router.post('/crear-convocatoria', upload.any(), crearConvocatoria);
+router.delete('/borrarConvocatoria/:id', borrarConvocatoria);
+router.post('/insertar-imagen', insertarImagen);
+router.get('/ver-mensajes', verMensajes);
+router.delete('/eliminar-mensaje/:id', borrarMensaje);
 router.post('/crear-cotizacion-minerales', crearCotizacionMinerales);
 router.post('/crear-ley', crearLey);
-router.get('/ver-leyes',  verLeyes);
+router.get('/ver-leyes', verLeyes);
 router.put("/modificar-leyes/:id", modificarLey);
 router.delete("/borrar-leyes/:id", borrarLey);
 router.get('/ver-postulaciones', VerPostulaciones);
