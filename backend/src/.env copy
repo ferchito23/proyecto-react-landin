@@ -17,4 +17,4 @@ COOKIE_EXPIRES_DAYS=1
 # Configuración del servidor
 NODE_ENV=development
 PORT=4000
-FRONTEND_URL=http://localhost:3000
+FRONTEND_URL=https://proyecto-react-landin-fronet.onrender.com
