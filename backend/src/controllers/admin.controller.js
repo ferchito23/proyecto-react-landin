@@ -26,13 +26,14 @@ const login = async (req, res) => {
       return res.status(401).json({ message: "Credenciales incorrectas" });
     }
 
+    // 🔹 Generar token con el id_usuario dentro
     const token = jwt.sign(
       { id_usuario: user.id_usuario },
       process.env.JWT_SECRET || "tu_clave_secreta",
       { expiresIn: "1h" }
     );
 
-    // Cookie HttpOnly
+    // 🔹 Guardar cookie (opcional, si usas autenticación por cookie)
     res.cookie("token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -40,9 +41,16 @@ const login = async (req, res) => {
       maxAge: 60 * 60 * 1000
     });
 
+    // 🔹 Responder con token y datos del usuario
     res.status(200).json({
       message: "Login exitoso",
-      user: { id_usuario: user.id_usuario, ci: user.ci, nombre: user.nombre }
+      token, // 👈 Se incluye el token en la respuesta
+      user: {
+        id_usuario: user.id_usuario,
+        ci: user.ci,
+        nombre: user.nombre,
+        rol: user.rol || "usuario" // opcional si tienes un campo rol
+      }
     });
 
   } catch (error) {

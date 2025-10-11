@@ -41,6 +41,10 @@ const LoginAdmin = () => {
       }
 
       //console.log("✅ Login exitoso:", data.user);
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("id_usuario", data.user.id_usuario);
+      localStorage.setItem("nombre_usuario", data.user.nombre);
+      localStorage.setItem("rol", data.user.rol);
       navigate("/admin/");
     } catch (err) {
       console.error("❌ Error de login:", err);

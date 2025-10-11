@@ -36,6 +36,7 @@ const InsertarImagen = () => {
       const formData = new FormData();
       formData.append("titulo", titulo);
       formData.append("descripcion", descripcion);
+      formData.append("id_usuario", localStorage.getItem("id_usuario")); // 🔹 Temporal, reemplazar con ID real del usuario autenticado
       if (archivo) {
         formData.append("archivo", archivo);
       }
