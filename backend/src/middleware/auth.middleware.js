@@ -26,11 +26,5 @@ const requireAuth = (req, res, next) => {
   next();
 };
 
-const verificarSesion = (req, res, next) => {
-  if (!req.session.user) {
-    return res.status(401).json({ message: "No autenticado" });
-  }
-  next();
-};
 
-module.exports = { verificarToken, requireAuth, verificarSesion };
+module.exports = { verificarToken, requireAuth };
