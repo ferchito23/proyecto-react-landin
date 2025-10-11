@@ -26,23 +26,20 @@ const login = async (req, res) => {
       return res.status(401).json({ message: "Credenciales incorrectas" });
     }
 
-    const token = jwt.sign(
-      { id_usuario: user.id_usuario },
-      process.env.JWT_SECRET || "tu_clave_secreta",
-      { expiresIn: "1h" }
-    );
+    // 🔹 Guardar datos del usuario en la sesión
+    req.session.user = {
+      id_usuario: user.id_usuario,
+      ci: user.ci,
+      nombre: user.nombre,
+      rol: user.rol || "usuario"
+    };
 
-    // Cookie HttpOnly
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      maxAge: 60 * 60 * 1000
-    });
+    console.log("🟢 Sesión creada:", req.session.user);
 
+    // 🔹 Responder con datos del usuario (sin token JWT)
     res.status(200).json({
       message: "Login exitoso",
-      user: { id_usuario: user.id_usuario, ci: user.ci, nombre: user.nombre }
+      user: req.session.user
     });
 
   } catch (error) {
@@ -51,13 +48,21 @@ const login = async (req, res) => {
   }
 };
 const salir = (req, res) => {
-  res.cookie("token", "", {
-    httpOnly: true,
-    secure: false,      // true si estás en producción con HTTPS
-    sameSite: "strict",
-    maxAge: 0            // Expira inmediatamente
+  req.session.destroy(err => {
+    if (err) {
+      console.error("❌ Error al cerrar sesión:", err);
+      return res.status(500).json({ message: "Error al cerrar sesión" });
+    }
+
+    // Limpiar cookie de sesión en el navegador
+    res.clearCookie("connect.sid", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
+
+    res.status(200).json({ message: "Sesión cerrada exitosamente" });
   });
-  res.status(200).json({ message: "Sesión cerrada correctamente" });
 };
 const crearUsuario = async (req, res) => {
   try {

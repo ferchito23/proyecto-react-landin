@@ -31,7 +31,7 @@ const LoginAdmin = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include", // 🔹 Importante: usar cookie
-        body: JSON.stringify(credentials),
+        body: JSON.stringify({ ci: credentials.ci, password: credentials.password }),
       });
 
       const data = await response.json();

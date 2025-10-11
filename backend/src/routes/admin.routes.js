@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const router = Router();
 const { crearUsuario, verUsuario, modificarUsuario, crearConvocatoria, login, salir, verConvocatoria, borrarConvocatoria, insertarImagen, verImagen, verMensajes } = require('../controllers/admin.controller');
-const { verificarToken } = require('../middleware/auth.middleware');
+const { verificarToken, verificarSesion } = require('../middleware/auth.middleware');
 const { crearLey, verLeyes, modificarLey, borrarLey } = require('../controllers/leyes.controller');
 const { crearCotizacion, VerCotizacion, verCotizacionMinerales, borrarCotizacion } = require('../controllers/cotizacion.controller');
 const { crearCotizacionMinerales, obtenerCotizacionesMinerales, modificarCotizacionMineral, borrarCotizacionMineral } = require('../controllers/minerales.controller');
@@ -21,7 +21,7 @@ router.get('/ver-usuarios', verUsuario)
 router.put('/modificar-usuario/:id_usuario', modificarUsuario)
 router.post('/crear-convocatoria', upload.any(), crearConvocatoria);
 router.delete('/borrarConvocatoria/:id', borrarConvocatoria);
-router.post('/insertar-imagen', insertarImagen);
+router.post('/insertar-imagen', verificarSesion, insertarImagen);
 router.get('/ver-mensajes', verMensajes);
 router.delete('/eliminar-mensaje/:id', borrarMensaje);
 router.post('/crear-cotizacion-minerales', crearCotizacionMinerales);
