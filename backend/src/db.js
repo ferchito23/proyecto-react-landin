@@ -1,4 +1,4 @@
-const { tr } = require('framer-motion/client');
+
 const { Pool } = require('pg');
 
 const pool = new Pool({
