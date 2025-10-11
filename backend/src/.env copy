@@ -1,0 +1,20 @@
+JWT_SECRET=tusuperclavesecreta
+SESSION_SECRET=otraclavesecreta
+
+# Configuración de la base de datos
+DB_HOST=localhost
+DB_USER=admin
+DB_PASSWORD=admin123
+DB_NAME=registro_usuario
+DB_PORT=5555
+
+# Configuración de seguridad
+JWT_SECRET=tu_clave_secreta_jwt_compleja_y_larga
+SESSION_SECRET=tu_clave_secreta_sesion_compleja_y_larga
+JWT_EXPIRES_IN=1h
+COOKIE_EXPIRES_DAYS=1
+
+# Configuración del servidor
+NODE_ENV=development
+PORT=4000
+FRONTEND_URL=http://localhost:3000

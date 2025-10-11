@@ -16,7 +16,7 @@ const { checkAuth } = require('../controllers/auth.controller');
 router.post('/login', login);
 router.post('/logout', salir);
 
-router.post('/api/crear-usuario', verificarToken, crearUsuario)
+router.post('/api/crear-usuario',  crearUsuario)
 router.get('/ver-usuarios', verUsuario)
 router.put('/modificar-usuario/:id_usuario', verificarToken, modificarUsuario)
 router.post('/crear-convocatoria', verificarToken, upload.any(), crearConvocatoria);
