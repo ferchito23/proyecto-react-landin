@@ -40,7 +40,7 @@ const InsertarImagen = () => {
         formData.append("archivo", archivo);
       }
 
-      const response = await fetch("http://localhost:4000/insertar-imagen", {
+      const response = await fetch("https://proyecto-react-landin-backend.onrender.com/insertar-imagen", {
         method: "POST",
         body: formData,
         credentials: "include", // 🔹 si usas cookies/JWT
