@@ -11,7 +11,7 @@ const VerPostulaciones = () => {
   useEffect(() => {
     const fetchPostulaciones = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/ver-postulaciones");
+        const response = await axios.get("https://proyecto-react-landin-backend.onrender.com/ver-postulaciones");
         setPostulaciones(response.data);
       } catch (err) {
         console.error(err);
@@ -62,7 +62,7 @@ const VerPostulaciones = () => {
                   <td data-label="Archivo">
                     {p.archivo ? (
                       <a
-                        href={`http://localhost:4000/files/${p.archivo}`}
+                        href={`https://proyecto-react-landin-backend.onrender.com/files/${p.archivo}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-sm btn-primary"

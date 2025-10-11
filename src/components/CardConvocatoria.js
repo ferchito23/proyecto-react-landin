@@ -11,7 +11,7 @@ function CardConvocatoria({
   imageAlt = "Card image",
   width = "18rem",
   height = "100",
-  backendUrl = "http://localhost:4000/files" // URL base para archivos
+  backendUrl = "https://proyecto-react-landin-backend.onrender.com/files" // URL base para archivos
 }) {
 
   // Construir URL pública del archivo si existe

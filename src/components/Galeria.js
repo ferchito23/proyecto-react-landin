@@ -11,7 +11,7 @@ const Galeria = () => {
   useEffect(() => {
     const fetchImagenes = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/ver-imagen", {
+        const response = await axios.get("https://proyecto-react-landin-backend.onrender.com/ver-imagen", {
           withCredentials: true,
         });
         setImagenes(response.data);

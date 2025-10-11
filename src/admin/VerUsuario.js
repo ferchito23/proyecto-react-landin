@@ -15,7 +15,7 @@ const VerUsuario = () => {
   useEffect(() => {
     const fetchUsuarios = async () => {
       try {
-        const response = await fetch("http://localhost:4000/ver-usuarios");
+        const response = await fetch("https://proyecto-react-landin-backend.onrender.com/ver-usuarios");
         if (!response.ok) {
           throw new Error("Error al obtener usuarios");
         }
@@ -63,7 +63,7 @@ const VerUsuario = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:4000/modificar-usuario/${usuarioEdit.id}`,
+        `https://proyecto-react-landin-backend.onrender.com/modificar-usuario/${usuarioEdit.id}`,
         {
           method: "PUT",
           headers: {

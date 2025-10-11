@@ -5,7 +5,7 @@ export default function Cotizaciones() {
   const [cotizaciones, setCotizaciones] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:4000/api/cotizaciones")
+    axios.get("https://proyecto-react-landin-backend.onrender.com/api/cotizaciones")
       .then(res => setCotizaciones(res.data))
       .catch(err => console.error(err));
   }, []);

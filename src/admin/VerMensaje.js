@@ -7,7 +7,7 @@ const VerMensaje = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:4000/ver-mensajes", {
+    fetch("https://proyecto-react-landin-backend.onrender.com/ver-mensajes", {
       credentials: "include", // 🔹 importante para enviar cookies
     })
       .then((res) => {
@@ -20,7 +20,7 @@ const VerMensaje = () => {
   }, []);
   const handleDelete = async (id) => {
     try {
-      const res = await fetch(`http://localhost:4000/eliminar-mensaje/${id}`, {
+      const res = await fetch(`https://proyecto-react-landin-backend.onrender.com/eliminar-mensaje/${id}`, {
         method: "DELETE",
         credentials: "include", // 🔹 si tu backend requiere token/cookies
       });

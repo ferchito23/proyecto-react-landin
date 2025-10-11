@@ -15,7 +15,7 @@ const VerCotizacionMinerales = () => {
   // 🔹 Obtener cotizaciones
   const fetchCotizaciones = async () => {
     try {
-      const response = await axios.get("http://localhost:4000/ver-cotizacion-minerales");
+      const response = await axios.get("https://proyecto-react-landin-backend.onrender.com/ver-cotizacion-minerales");
       setCotizaciones(response.data || []);
     } catch (err) {
       console.error("Error al obtener cotizaciones:", err);
@@ -51,7 +51,7 @@ const VerCotizacionMinerales = () => {
     }
 
     try {
-      await axios.put(`http://localhost:4000/modificar-cotizacion/${cotizacionEdit.id_cotizacion_minerales}`, {
+      await axios.put(`https://proyecto-react-landin-backend.onrender.com/modificar-cotizacion/${cotizacionEdit.id_cotizacion_minerales}`, {
         cotizacion: parseFloat(nuevoValor),
       });
       alert("Cotización modificada ✅");
@@ -68,7 +68,7 @@ const VerCotizacionMinerales = () => {
     if (!window.confirm("¿Seguro que deseas eliminar esta cotización?")) return;
 
     try {
-      await axios.delete(`http://localhost:4000/eliminar-cotizacion/${id}`);
+      await axios.delete(`https://proyecto-react-landin-backend.onrender.com/eliminar-cotizacion/${id}`);
       alert("Cotización eliminada ✅");
       fetchCotizaciones();
     } catch (err) {

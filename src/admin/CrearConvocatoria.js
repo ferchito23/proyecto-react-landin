@@ -36,7 +36,7 @@ const CrearConvocatoria = () => {
                 formData.append("archivo", archivo);
             }
 
-            const response = await fetch("http://localhost:4000/crear-convocatoria", {
+            const response = await fetch("https://proyecto-react-landin-backend.onrender.com/crear-convocatoria", {
                 method: "POST",
                 body: formData,
                 credentials: "include",

@@ -9,7 +9,7 @@ const Dashboard = () => {
 
   const handleLogout = async () => {
     try {
-      await fetch("http://localhost:4000/logout", {
+      await fetch("https://proyecto-react-landin-backend.onrender.com/logout", {
         method: "POST",
         credentials: "include",
       });

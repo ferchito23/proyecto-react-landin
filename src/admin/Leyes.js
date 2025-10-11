@@ -18,7 +18,7 @@ const Leyes = () => {
 
   const fetchLeyes = async () => {
     try {
-      const response = await axios.get("http://localhost:4000/ver-leyes");
+      const response = await axios.get("https://proyecto-react-landin-backend.onrender.com/ver-leyes");
       setLeyes(response.data.leyes || []);
     } catch (err) {
       console.error("Error al obtener las leyes:", err);
@@ -38,7 +38,7 @@ const Leyes = () => {
   // 📌 Guardar modificación
   const guardarModificacion = async () => {
     try {
-      await axios.put(`http://localhost:4000/modificar-leyes/${leySeleccionada.id_ley}`, {
+      await axios.put(`https://proyecto-react-landin-backend.onrender.com/modificar-leyes/${leySeleccionada.id_ley}`, {
         valor_maximo: nuevoValor,
       });
 
@@ -61,7 +61,7 @@ const Leyes = () => {
   const handleEliminar = async (id) => {
     if (!window.confirm("¿Seguro que deseas eliminar esta ley?")) return;
     try {
-      await axios.delete(`http://localhost:4000/borrar-leyes/${id}`);
+      await axios.delete(`https://proyecto-react-landin-backend.onrender.com/borrar-leyes/${id}`);
       setLeyes((prev) => prev.filter((ley) => ley.id_ley !== id));
     } catch (err) {
       console.error("Error al eliminar:", err);

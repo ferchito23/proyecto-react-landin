@@ -32,7 +32,7 @@ const Cotizacion = () => {
   useEffect(() => {
     const fetchLeyes = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/ver-leyes");
+        const response = await axios.get("https://proyecto-react-landin-backend.onrender.com/ver-leyes");
         const leyesData = response.data.leyes || [];
         setLeyes(leyesData);
       } catch (error) {
@@ -48,7 +48,7 @@ const Cotizacion = () => {
   useEffect(() => {
     const fetchCotizaciones = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/ver-cotizacion-minerales");
+        const response = await axios.get("https://proyecto-react-landin-backend.onrender.com/ver-cotizacion-minerales");
         const cotizacionesData = response.data || [];
         setCotizacionesMinerales(cotizacionesData);
       } catch (error) {
@@ -64,7 +64,7 @@ const Cotizacion = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:4000/crear-cotizacion", {
+      await axios.post("https://proyecto-react-landin-backend.onrender.com/crear-cotizacion", {
         nombre_cliente,
         telefono_cliente,
         procedencia_carga,

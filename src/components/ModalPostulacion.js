@@ -42,7 +42,7 @@ const ModalPostulacion = ({ show, handleClose, convocatoria }) => {
     try {
       setLoading(true);
       const response = await axios.post(
-        "http://localhost:4000/crear-postulacion",
+        "https://proyecto-react-landin-backend.onrender.com/crear-postulacion",
         formData,
         { headers: { "Content-Type": "multipart/form-data" } }
       );

@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:4000',
+  baseURL: 'https://proyecto-react-landin-backend.onrender.com',
   withCredentials: true, // Para enviar cookies automáticamente
   //headers: {
     //'Content-Type': 'application/json'

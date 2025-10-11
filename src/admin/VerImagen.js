@@ -9,7 +9,7 @@ const GaleriaGrid = () => {
   useEffect(() => {
     const fetchImagenes = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/ver-imagen", {
+        const response = await axios.get("https://proyecto-react-landin-backend.onrender.com/ver-imagen", {
           withCredentials: true,
         });
         // 🔹 Usamos directamente la URL que manda el backend
@@ -60,7 +60,7 @@ const GaleriaGrid = () => {
                   onClick={async () => {
                     if (window.confirm("¿Deseas eliminar esta imagen?")) {
                       try {
-                        await axios.delete(`http://localhost:4000/eliminar-imagen/${img.id_imagen}`);
+                        await axios.delete(`https://proyecto-react-landin-backend.onrender.com/eliminar-imagen/${img.id_imagen}`);
                         // actualizar estado para remover del frontend
                         setImagenes(imagenes.filter((i) => i.id_imagen !== img.id_imagen));
                       } catch (error) {

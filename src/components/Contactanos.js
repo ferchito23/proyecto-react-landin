@@ -27,7 +27,7 @@ function Contactanos() {
         e.preventDefault();
 
         try {
-            const res = await axios.post("http://localhost:4000/contacto", form);
+            const res = await axios.post("https://proyecto-react-landin-backend.onrender.com/contacto", form);
             setMensaje(res.data.message || "Mensaje enviado con éxito");
             setForm({ nombre: "", email: "", mensaje: "" });
         } catch (err) {

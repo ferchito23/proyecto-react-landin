@@ -20,7 +20,7 @@ const CrearLeyes = () => {
 
     try {
       setLoading(true);
-      const response = await axios.post("http://localhost:4000/crear-ley", {
+      const response = await axios.post("https://proyecto-react-landin-backend.onrender.com/crear-ley", {
         nombre: nombreLey,
         valorMaximo: Number(valorMaximo),
       });

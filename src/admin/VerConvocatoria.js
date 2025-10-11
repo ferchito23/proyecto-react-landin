@@ -14,7 +14,7 @@ const VerConvocatoria = () => {
   const fetchConvocatorias = () => {
     setLoading(true);
     axios
-      .get("http://localhost:4000/ver-convocatoria", { withCredentials: true })
+      .get("https://proyecto-react-landin-backend.onrender.com/ver-convocatoria", { withCredentials: true })
       .then((res) => {
         setConvocatorias(res.data);
         setLoading(false);
@@ -29,7 +29,7 @@ const VerConvocatoria = () => {
   const handleEliminar = (id) => {
     if (window.confirm("¿Estás seguro que quieres eliminar esta convocatoria?")) {
       axios
-        .delete(`http://localhost:4000/borrarConvocatoria/${id}`, { withCredentials: true })
+        .delete(`https://proyecto-react-landin-backend.onrender.com/borrarConvocatoria/${id}`, { withCredentials: true })
         .then(() => {
           // Actualizar la lista sin recargar toda la página
           setConvocatorias(convocatorias.filter((c) => c.id !== id));

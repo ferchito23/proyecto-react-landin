@@ -10,7 +10,7 @@ const VerCotizacion = () => {
   useEffect(() => {
     const fetchCotizaciones = async () => {
       try {
-        const response = await fetch("http://localhost:4000/ver-cotizacion");
+        const response = await fetch("https://proyecto-react-landin-backend.onrender.com/ver-cotizacion");
         if (!response.ok) throw new Error("Error al obtener cotizaciones");
         const data = await response.json();
         setCotizaciones(data);
@@ -28,7 +28,7 @@ const VerCotizacion = () => {
   const handleEliminar = (id_cotizacion) => {
     if (window.confirm("¿Estás seguro que quieres eliminar esta cotización?")) {
       axios
-        .delete(`http://localhost:4000/borrarCotizacion/${id_cotizacion}`, {
+        .delete(`https://proyecto-react-landin-backend.onrender.com/borrarCotizacion/${id_cotizacion}`, {
           withCredentials: true,
         })
         .then(() => {

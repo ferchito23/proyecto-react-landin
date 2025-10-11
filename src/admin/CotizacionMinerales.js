@@ -20,7 +20,7 @@ const CotizacionMinerales = () => {
 
     try {
       setLoading(true);
-      const response = await axios.post("http://localhost:4000/crear-cotizacion-minerales", {
+      const response = await axios.post("https://proyecto-react-landin-backend.onrender.com/crear-cotizacion-minerales", {
         mineral,
         cotizacion,
       });

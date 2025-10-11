@@ -12,7 +12,7 @@ const Convocatorias = () => {
   React.useEffect(() => {
     const fetchConvocatorias = async () => {
       try {
-        const res = await fetch("http://localhost:4000/ver-convocatoria", {
+        const res = await fetch("https://proyecto-react-landin-backend.onrender.com/ver-convocatoria", {
           credentials: "include",
         });
         const data = await res.json();
