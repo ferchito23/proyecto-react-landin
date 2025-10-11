@@ -19,9 +19,9 @@ router.post('/logout', salir);
 router.post('/api/crear-usuario',  crearUsuario)
 router.get('/ver-usuarios', verUsuario)
 router.put('/modificar-usuario/:id_usuario', modificarUsuario)
-router.post('/crear-convocatoria', verificarToken, upload.any(), crearConvocatoria);
+router.post('/crear-convocatoria', upload.any(), crearConvocatoria);
 router.delete('/borrarConvocatoria/:id', borrarConvocatoria);
-router.post('/insertar-imagen', verificarToken, insertarImagen);
+router.post('/insertar-imagen', insertarImagen);
 router.get('/ver-mensajes', verMensajes);
 router.delete('/eliminar-mensaje/:id', borrarMensaje);
 router.post('/crear-cotizacion-minerales', crearCotizacionMinerales);
