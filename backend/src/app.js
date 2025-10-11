@@ -14,7 +14,7 @@ const path = require('path');
 
 app.use(cookieParser());
 app.use(cors({
-  origin: 'https://proyecto-react-landin-fronet.onrender.com',
+  origin: ['http://localhost:3000', 'https://proyecto-react-landin-fronet.onrender.com'],
   credentials: true,
 }));
 app.use(express.json());
