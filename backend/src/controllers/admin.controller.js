@@ -10,6 +10,7 @@ const login = async (req, res) => {
   const { ci, password } = req.body;
 
   try {
+    // 1️⃣ Buscar usuario por CI
     const result = await pool.query(
       "SELECT * FROM usuario WHERE ci = $1",
       [ci]
@@ -21,29 +22,36 @@ const login = async (req, res) => {
 
     const user = result.rows[0];
 
+    // 2️⃣ Verificar contraseña
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(401).json({ message: "Credenciales incorrectas" });
     }
 
+    // 3️⃣ Generar token JWT
     const token = jwt.sign(
       { id_usuario: user.id_usuario },
       process.env.JWT_SECRET || "tu_clave_secreta",
       { expiresIn: "1h" }
     );
 
-    // Cookie HttpOnly
+    // 4️⃣ Configurar cookie HttpOnly
     res.cookie("token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "none", 
-      secure: true,
-      maxAge: 60 * 60 * 1000
+      secure: process.env.NODE_ENV === "production", // ✅ true en producción, false en localhost
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 60 * 60 * 1000 // 1 hora
     });
 
+    // 5️⃣ Respuesta al frontend
     res.status(200).json({
       message: "Login exitoso",
-      user: { id_usuario: user.id_usuario, ci: user.ci, nombre: user.nombre }
+      user: { 
+        id_usuario: user.id_usuario, 
+        ci: user.ci, 
+        nombre: user.nombre,
+        rol: user.rol
+      }
     });
 
   } catch (error) {
